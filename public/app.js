@@ -263,7 +263,7 @@
   function kontroll() {
     var v = S.tiotal * 10 + S.ental, p = S.p;
     if (v === p.tal) {
-      S.klar = true; S.item++; S.svarRätt++; S.stjärnor++;
+      S.klar = true; S.item++; S.svarRätt++; S.stjärnor++; if (!S.felförsök) S.förstaRätt++;
       visaMal(); ritaScen(); ritaPrickar(); ritaStjärnor();
       kottenByt("firar");
       ljud(520, 0.12, "square");
@@ -300,12 +300,14 @@
 
   function rundaKlar() {
     S.skärm = "överlägg";
-    var procent = Math.round(100 * S.svarRätt / RUNDA);
+    /* Varje tal blir till slut rätt (spelet går vidare när bygget stämmer), så bara
+       tal byggda utan att lägga för många säger något – och avgör om nivån går upp. */
+    var procent = Math.round(100 * S.förstaRätt / RUNDA);
     spar("round_done", procent);
-    sag("Rundan är klar. " + S.svarRätt + " av " + RUNDA + " rätt.");
-    var stegUpp = S.svarRätt >= 5 && S.niva < 3;
-    visaOverlay(S.svarRätt >= 5 ? "firar" : "hejar", "Rundan är klar!",
-      S.svarRätt + " av " + RUNDA + " tal. " + S.stjärnor + " stjärnor totalt." +
+    sag("Rundan är klar. " + S.förstaRätt + " av " + RUNDA + " rätt.");
+    var stegUpp = S.förstaRätt >= 5 && S.niva < 3;
+    visaOverlay(S.förstaRätt >= 5 ? "firar" : "hejar", "Rundan är klar!",
+      S.förstaRätt + " av " + RUNDA + " tal rätt på första försöket. " + S.stjärnor + " stjärnor totalt." +
       (stegUpp ? " Nu blir det svårare!" : ""),
       "En runda till →", function () {
         if (stegUpp) { S.niva++; spar("level", S.niva); }
@@ -328,7 +330,7 @@
   }
 
   function startaRunda(niva) {
-    S.niva = niva; S.skärm = "spel"; S.item = 0; S.svarRätt = 0; S.felförsök = 0;
+    S.niva = niva; S.skärm = "spel"; S.item = 0; S.svarRätt = 0; S.felförsök = 0; S.förstaRätt = 0;
     document.getElementById("startskarm").hidden = true;
     document.getElementById("spel").hidden = false;
     document.getElementById("overlay").hidden = true;
