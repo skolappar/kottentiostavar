@@ -80,7 +80,7 @@ h1,h2,p{margin:0}
 /* Målet: siffran överst, ordet under (för den vuxne) */
 .mal{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 0 4px}
 .mal-kotten{display:flex;align-items:center}
-.mal-kotten svg{width:clamp(34px,6vmin,54px);height:clamp(34px,6vmin,54px)}
+.mal-kotten svg{width:clamp(56px,10vmin,84px);height:clamp(56px,10vmin,84px)}
 .mal-text{
   font-size:clamp(40px,8.4vmin,84px);font-weight:800;letter-spacing:-.03em;line-height:1;
   color:var(--accent-mörk);font-variant-numeric:tabular-nums;
@@ -125,7 +125,7 @@ h1,h2,p{margin:0}
   display:grid;place-items:center;padding:20px;text-align:center;
 }
 .ov-inner{width:min(92vw,520px);display:flex;flex-direction:column;align-items:center;gap:10px}
-#ov-bild svg{width:clamp(70px,12vmin,120px);height:auto}
+#ov-bild svg{width:clamp(110px,17vmin,140px);height:auto}
 #ov-titel{font-size:clamp(26px,4.4vmin,42px);font-weight:800}
 #ov-text{color:var(--dämpad);font-size:clamp(16px,2.2vmin,20px)}
 .ov-knappar{margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
